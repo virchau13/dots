@@ -12,10 +12,15 @@ export _JAVA_AWT_WM_NONREPARENTING=1
 # Fix krita and other Egl-using apps
 export LD_LIBRARY_PATH=/run/opengl-driver/lib
 # For xdg-desktop-portal
-#export XDG_CURRENT_DESKTOP=qtile
 export XDG_SESSION_TYPE=wayland
 export MOZ_ENABLE_WAYLAND=1
 
 #sway "$@" &>/tmp/sway-seat.log
-# hyprland!
-hyprland "$@" &>/tmp/hyprland-seat.log
+# hyprland "$@" &>/tmp/hyprland-seat.log
+
+# qtile!
+export XDG_CURRENT_DESKTOP=qtile:wlroots
+dbus-update-activation-environment --systemd WAYLAND_DISPLAY XDG_CURRENT_DESKTOP
+systemctl --user stop wireplumber xdg-desktop-portal xdg-desktop-portal-wlr xdg-desktop-portal-gtk
+systemctl --user start wireplumber
+qtile start -b wayland

@@ -15,6 +15,8 @@ in {
 
     programs.neovim = {
         enable = true;
+        withPython3 = true;
+        withRuby = true;
         plugins = with pkgs.vimPlugins; let 
             extra = import ./extra-plugins.nix args;
         in [
@@ -76,6 +78,7 @@ in {
             # i really hate the fact i have to install this >:(
             { 
                 plugin = vim-polyglot;
+                type = "viml";
                 # vim-polyglot sets tabstop/shiftwidth to 2 unless set otherwise (autoindent)
                 # and the nix plugin included also sets it to 2 so like don't thanks
                 # ftdetect breaks filetype.lua so disable it
@@ -108,7 +111,7 @@ in {
             typst-preview-nvim
         ];
         extraConfig = ''
-            lua require('init') { typescript = "${pkgs.nodePackages.typescript}", powershellEditorServices = "${powershellLangBundle}", --[[ dotnet = "{pkgs.dotnetCorePackages.sdk_7_0}", ]] openjdk8 = "${pkgs.openjdk8}" }
+            lua require('init') { typescript = "${pkgs.typescript}", powershellEditorServices = "${powershellLangBundle}", --[[ dotnet = "{pkgs.dotnetCorePackages.sdk_7_0}", ]] openjdk8 = "${pkgs.openjdk8}" }
         '';
     };
 

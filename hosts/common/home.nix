@@ -38,6 +38,7 @@ in {
             http.cookiefile = "/home/hexular/.gitcookies";
         };
         signing = {
+            format = null; # "openpgp"
             signByDefault = false; # burned too many times
             key = "AA1BA03FFF02700DFD836BD325B242ED74B61B15";
         };

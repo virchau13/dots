@@ -63,18 +63,6 @@
                 mode = "0500";
                 owner = config.users.users.hexular.name;
             };
-            "ttyd/ca.pem" = {
-                owner = "hexular";
-            };
-            "ttyd/ca-key.pem" = {
-                owner = "hexular";
-            };
-            "ttyd/http-auth" = {
-                owner = "hexular";
-            };
-            "guac/ca.key" = { owner = "nginx"; };
-            "guac/ca.cert" = { owner = "nginx"; };
-            "guac/client.cert" = { owner = "nginx"; };
         };
     };
 
@@ -108,7 +96,7 @@
     networking.hostName = "hexagon";
 
     # Set your time zone.
-    time.timeZone = "America/Toronto";
+    time.timeZone = "Asia/Singapore";
 
     # use systemd-networkd
     networking.useDHCP = true;
@@ -165,7 +153,7 @@
     networking.wireless = {
         enable = true;
         secretsFile = "/run/secrets/wifi/env";
-        userControlled.enable = true;
+        userControlled = true;
         networks = {
             "Elora-House" = {
                 pskRaw = "ext:PASSWD";
@@ -212,10 +200,6 @@
             };
         };
     };
-
-    services.udev.packages = with pkgs; [
-        (pkgs.qt5.callPackage ../../apps/xp-pen/unwrapped.nix {})
-    ];
 
     security.rtkit.enable = true;
     services.pipewire = {
@@ -281,7 +265,6 @@
         iw
         xdotool
         lm_sensors
-        (pkgs.callPackage ../../apps/xp-pen {})
         yubikey-personalization
         ungoogled-chromium
         inputs.nix-gaming.packages.${pkgs.stdenv.hostPlatform.system}.wine-ge
@@ -331,6 +314,9 @@
 
         mangohud
         hyprshot
+        qgis-ltr
+
+        (pkgs.callPackage ../../apps/qtile/udev-rules.nix {})
     ];
 
     programs.gnupg.agent = {
@@ -352,27 +338,27 @@
     programs.sway.enable = true;
 
     systemd.services = { 
-        ttyd = {
-            serviceConfig = {
-                User = "hexular";
-                WorkingDirectory = "/home/hexular";
-            };
-            requires = [ "network-online.target" ];
-            wantedBy = [ "multi-user.target" ];
-            script = ''
-                ${pkgs.ttyd}/bin/ttyd \
-                    --port 1051 \
-                    --credential "$(cat /run/secrets/ttyd/http-auth)" \
-                    --base-path /tty \
-                    --index /home/hexular/prog/repos/ttyd/html/dist/inline.html \
-                    --ipv6 \
-                    --ssl \
-                    --ssl-cert /run/secrets/ttyd/ca.pem \
-                    --ssl-key /run/secrets/ttyd/ca-key.pem \
-                    --ssl-ca /run/secrets/ttyd/ca.pem \
-                    ${pkgs.zsh}/bin/zsh
-            '';
-        };
+        # ttyd = {
+        #     serviceConfig = {
+        #         User = "hexular";
+        #         WorkingDirectory = "/home/hexular";
+        #     };
+        #     requires = [ "network-online.target" ];
+        #     wantedBy = [ "multi-user.target" ];
+        #     script = ''
+        #         ${pkgs.ttyd}/bin/ttyd \
+        #             --port 1051 \
+        #             --credential "$(cat /run/secrets/ttyd/http-auth)" \
+        #             --base-path /tty \
+        #             --index /home/hexular/prog/repos/ttyd/html/dist/inline.html \
+        #             --ipv6 \
+        #             --ssl \
+        #             --ssl-cert /run/secrets/ttyd/ca.pem \
+        #             --ssl-key /run/secrets/ttyd/ca-key.pem \
+        #             --ssl-ca /run/secrets/ttyd/ca.pem \
+        #             ${pkgs.zsh}/bin/zsh
+        #     '';
+        # };
         aquila-dns-updater = {
             requires = [ "network-online.target" ];
             serviceConfig = {
@@ -475,10 +461,23 @@
 
     services.flatpak.enable = true;
 
-    services.redis.servers.testing = {
+    services.syncthing = {
         enable = true;
-        port = 6379;
-        bind = "127.0.0.1";
+        openDefaultPorts = true;
+        user = "hexular";
+        dataDir = "/home/hexular/syncthing";
+        configDir = "/home/hexular/syncthing";
+        databaseDir = "/home/hexular/syncthing/db";
+    };
+
+    services.nohang = {
+        enable = true;
+        configPath = ./nohang.conf;
+    };
+
+    services.mysql = {
+        enable = true;
+        package = pkgs.mariadb;
     };
 
     # This value determines the NixOS release from which the default

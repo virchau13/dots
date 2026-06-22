@@ -1,0 +1,2 @@
+#!/usr/bin/env bash
+exec env -u WAYLAND_DISPLAY -u QT_QPA_PLATFORM qgis

@@ -8,6 +8,7 @@ in
         ../../apps/hyprland/home.nix
         ../../apps/eww
         ../../apps/fontconfig/home.nix
+        ../../apps/qtile
     ];
 
     home.packages = let 
@@ -35,7 +36,7 @@ in
             #             --prefix PATH : ${pkgs.grim}/bin
             #     '';
             # }))
-            xfce.thunar xfce.xfconf xfce.tumbler xfce.exo
+            thunar xfconf tumbler xfce4-exo
             google-chrome
             xbindkeys
             picom
@@ -45,7 +46,6 @@ in
             mpc
             obs-studio
             i3lock
-            lutris
             winetricks
             transmission_4-qt
             prismlauncher

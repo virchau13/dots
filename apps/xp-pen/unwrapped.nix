@@ -1,4 +1,4 @@
-{ lib, stdenv, fetchzip, libusb1, glibc, libGL, xorg, makeWrapper
+{ lib, stdenv, fetchzip, libusb1, glibc, libGL, xkeyboard-config, makeWrapper
 , makeDesktopItem, qtx11extras, wrapQtAppsHook, autoPatchelfHook
 , libX11, libXtst, libXi, libXrandr, libXinerama, copyDesktopItems }:
 
@@ -50,7 +50,7 @@ in stdenv.mkDerivation rec {
     makeWrapper $out/usr/lib/pentablet/PenTablet $out/bin/xp-pentablet \
        "''${qtWrapperArgs[@]}" \
        --set QT_QPA_PLATFORM xcb \
-       --set QT_XKB_CONFIG_ROOT "${xorg.xkeyboardconfig}/share/X11/xkb"
+       --set QT_XKB_CONFIG_ROOT "${xkeyboard-config}/share/X11/xkb"
   '';
 
   desktopItems = [

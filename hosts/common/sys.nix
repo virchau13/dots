@@ -110,6 +110,9 @@
                 ecdsa
                 tree-sitter
                 tree-sitter-grammars.tree-sitter-cpp
+                qtile
+                qtile-bonsai
+                qtile-extras
             ] ++ (if pkgs.system == "x86_64-linux" then [ i3ipc ] else []);
             packages = with pkgs; [
                 zip
@@ -118,9 +121,7 @@
                 # lua
                 lua
 
-                # haskell (TODO switch to latest GHC version)
-                # https://github.com/haskell/haskell-language-server/issues/4674
-                (haskell.packages.ghc9122.ghcWithPackages (hs: with hs; [ QuickCheck digits tardis haskell-language-server megaparsec ]))
+                (ghc.withPackages (hs: with hs; [ QuickCheck digits tardis haskell-language-server megaparsec ]))
                 ihaskell
 
                 # js
@@ -146,7 +147,7 @@
                 tmux
                 cmake
                 file
-                neofetch
+                fastfetch
                 coreutils
                 gnupg
                 ripgrep
@@ -233,7 +234,7 @@
                 zed-editor
                 ghidra-bin
             ];
-            nodePackages = with pkgs.nodePackages; [
+            nodePackages = with pkgs; [
                 # firebase-tools
                 pnpm
                 # ijavascript

@@ -131,7 +131,12 @@ local settings = {
     jsonls = {},
     svelte = {},
     astro = {
-        cmd = { 'npx', 'astro-ls', '--stdio' },
+        cmd = { 'npx', '@astrojs/language-server', '--stdio' },
+        init_options = {
+            typescript = {
+                tsdk = vim.fn.getcwd() .. "/node_modules/typescript/lib"
+            }
+        }
     },
     gopls = {},
     wgsl_analyzer = {

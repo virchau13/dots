@@ -37,7 +37,7 @@ in {
             #     '';
             # }))
         ] ++ builtins.filter lib.attrsets.isDerivation (builtins.attrValues pkgs.nerd-fonts);
-    } // (if pkgs.stdenv.isLinux then {
+    } // (if pkgs.stdenv.hostPlatform.isLinux then {
         enableDefaultPackages = true;
         fontconfig.localConf = builtins.readFile ../../apps/fontconfig/fonts.xml;
     } else if pkgs.stdenv.isDarwin then {

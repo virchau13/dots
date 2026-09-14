@@ -154,6 +154,7 @@ in
     };
 
     home.pointerCursor = {
+        enable = true;
         gtk.enable = true;
         x11.enable = true;
         name = "Adwaita";
@@ -168,32 +169,24 @@ in
         };
     };
 
-    # FIXME:
-    # This really shouldn't be here...
-    systemd.user.services.update-aquiladns = {
-        Unit.Description = "Aquila DNS update Chechia IP";
-        Service = {
-            Type = "simple";
-            ExecStart = pkgs.writeShellScript "ua" ''
-                set -euo pipefail
-                env
-                IP=$(~/bin/ipv4)
-                echo "sending $IP"
-                ${pkgs.openssh}/bin/ssh -i ~/.ssh/id_rsa altair "echo '$IP' > /var/lib/dnscontrol/chechia-ip"
-            '';
-        };
-    };
-    systemd.user.timers.update-aquiladns = {
-        Unit = {
-            Description = "Aquila DNS update Chechia IP";
-            After = [ "network.target" ];
-        };
-        Install.WantedBy = [ "multi-user.target" ];
-
-        Timer = {
-            OnUnitActiveSec = "10min";
-            OnBootSec = "30";
-        };
+    services.kanshi = {
+        enable = true;
+        settings = [
+            {
+                profile.name = "default";
+                profile.outputs = [
+                    { 
+                        criteria = "DP-3";
+                        scale = 1.5;
+                        position = "0,0";
+                    }
+                    { 
+                        criteria = "HDMI-A-1"; 
+                        position = "2560,0";
+                    }
+                ];
+            }
+        ];
     };
 
     home.file = {

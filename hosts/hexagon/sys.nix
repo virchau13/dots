@@ -70,7 +70,7 @@
     powerManagement.cpuFreqGovernor = "performance";
 
     # NOTE: change when rtl8192eu gets fixed for later kernel versions
-    boot = let kernelPackages = pkgs.linuxKernel.packages.linux_6_6; in {
+    boot = let kernelPackages = /* pkgs.linuxKernel.packages.linux_6_12 */ pkgs.linuxPackages; in {
         inherit kernelPackages;
         # Use the systemd-boot EFI boot loader.
         loader.systemd-boot = {
@@ -85,7 +85,7 @@
             # obs camera
             v4l2loopback
             # wifi
-            rtl8192eu
+            # TODO add back: rtl8192eu
         ];
         kernelModules = [ "coretemp" "it87" "lm92" "k10temp" "amdgpu" "rtl8192eu" ];
         kernelParams = [ "delayacct" "boot.shell_on_fail" ];
@@ -96,7 +96,8 @@
     networking.hostName = "hexagon";
 
     # Set your time zone.
-    time.timeZone = "Asia/Singapore";
+    # time.timeZone = "Asia/Singapore";
+    time.timeZone = "America/Toronto";
 
     # use systemd-networkd
     networking.useDHCP = true;
@@ -285,7 +286,6 @@
 
         # wayland
         xwayland
-        arc-theme
         linuxPackages.v4l2loopback
         v4l-utils
         
@@ -314,9 +314,13 @@
 
         mangohud
         hyprshot
-        qgis-ltr
+        (qgis-ltr.override(old: {
+            extraPythonPackages = ps: [ ps.pyqt6-webengine ];
+        }))
 
         (pkgs.callPackage ../../apps/qtile/udev-rules.nix {})
+
+        umu-launcher
     ];
 
     programs.gnupg.agent = {
@@ -479,6 +483,24 @@
         enable = true;
         package = pkgs.mariadb;
     };
+
+    # containers.pterodactyl = {
+    #     autoStart = true;
+
+    #     config = { config, pkgs, lib, ... }: {
+    #         imports = [ inputs.home-manager.nixosModules.home-manager ];
+
+    #         users.users.testuser = {
+    #             isNormalUser = true;
+    #             extraGroups = [ ];
+    #         };
+
+    #         home-manager.users.testuser = { config, pkgs, ... }: {
+    #             imports = [(throw config.home.username)];
+    #         };
+    #     };
+    # };
+
 
     # This value determines the NixOS release from which the default
     # settings for stateful data, like file locations and database versions

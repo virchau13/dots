@@ -71,7 +71,7 @@ if [ ! -z "$HOST_COLOR" ]; then
     ITALIC="$(tput sitm)"
     RST="$(tput sgr0)"
     NL=$'\n'
-    PROMPT="<%{%F{$HOST_COLOR}%}$HOSTNAME%{%f%}:%~>$NL%# "
+    PROMPT="%{%F{$HOST_COLOR}%}$HOSTNAME%{%f%}:%~⟩$NL%# "
     if [ ! -z "$IN_NIX_DEV_SHELL_NAME" ]; then
         nixprompt+=("@$IN_NIX_DEV_SHELL_NAME")
     fi
@@ -81,6 +81,7 @@ if [ ! -z "$HOST_COLOR" ]; then
     if [ "${#nixprompt[@]}" != 0 ]; then
         PROMPT="%{$ITALIC%}$(printf '%s ' "${nixprompt[@]}")%{$RST%}$PROMPT"
     fi
+    PROMPT="⟨$PROMPT"
 else
     PROMPT="<%M:%~>%# "
 fi

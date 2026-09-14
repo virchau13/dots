@@ -43,7 +43,8 @@
     </match>
     <match target="font">
         <edit mode="assign" name="rgba">
-            <const>rgb</const>
+            <!-- confuses screenshots on a 4K screen -->
+            <const>none</const>
         </edit>
         <!-- Should be enabled by default -->
         <edit mode="assign" name="hinting">

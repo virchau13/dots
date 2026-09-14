@@ -156,6 +156,10 @@
       mouse:usb:v0461p4d81:*
         MOUSE_DPI=800@131
     '';
+    extraRules = ''
+       SUBSYSTEM=="usb", ATTRS{idVendor}=="1038", ATTRS{idProduct}=="227e", MODE="0666", GROUP="users"
+       SUBSYSTEM=="hidraw", ATTRS{idVendor}=="1038", MODE="0666", GROUP="users" 
+    '';
   };
 
   programs.steam.enable = true;

@@ -63,6 +63,8 @@
             url = github:lvimuser/lsp-inlayhints.nvim;
             flake = false;
         };
+
+        nixpkgs-pyqtwebengine.url = "github:NixOS/nixpkgs/25.11";
     };
 
     outputs = inputs@{ self, nixpkgs, darwin, home-manager, sops-nix, flake-utils, ... }: {

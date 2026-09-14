@@ -28,7 +28,7 @@
     };
 
     nixpkgs.config.permittedInsecurePackages = [
-        "python3.13-ecdsa-0.19.1" # Only used for playground/CTF solving
+        "python3.14-ecdsa-0.19.2" # Only used for playground/CTF solving
     ];
     
     environment.systemPackages = let 
@@ -36,12 +36,13 @@
             };
             pythonCustom = pkgs.python3.override { packageOverrides = pythonPackageOverrides; self = pythonCustom; };
             pythonPackages = pypkgs: with pypkgs; [
+                requests
                 ipython
                 jupyter
                 python-lsp-server
                 fonttools
                 black # formatter
-                pylsp-mypy
+                # TODO add back (broken on unstable): pylsp-mypy
                 pylint
                 imageio
                 numpy
@@ -91,7 +92,7 @@
                 watchfiles
                 pyqt6
                 boto3
-                ultralytics
+                # ultralytics
                 tifffile
                 pooch
                 rich
@@ -102,8 +103,8 @@
                 selenium
                 stripe
                 flask-socketio
-                pymongo
-                flask-mail
+                # pymongo
+                #flask-mail
                 galois
                 elasticsearch
                 flask-cors
@@ -113,10 +114,13 @@
                 qtile
                 qtile-bonsai
                 qtile-extras
+                geopandas
+                nltk
             ] ++ (if pkgs.system == "x86_64-linux" then [ i3ipc ] else []);
             packages = with pkgs; [
                 zip
                 (pythonCustom.withPackages pythonPackages)
+                nltk-data.wordnet
 
                 # lua
                 lua

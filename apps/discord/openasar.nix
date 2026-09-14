@@ -4,7 +4,7 @@
 let
   # OpenAsar fails with default unzip, throwing  "lchmod (file attributes) error: Operation not supported"
   unzipFix =
-    if stdenv.isLinux then
+    if stdenv.hostPlatform.isLinux then
       unzip.overrideAttrs (oldAttrs: {
         buildFlags = oldAttrs.buildFlags ++ [ "LOCAL_UNZIP=-DNO_LCHMOD" ];
       })

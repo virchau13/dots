@@ -293,11 +293,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1795958226,
-        "narHash": "sha256-cwreYPsXjb0jPbE1BJAugOc+xXi4UfH6U3WLJJ3NBdU=",
+        "lastModified": 1796139414,
+        "narHash": "sha256-StunNPOxevK93m78TUXd9/29ICxojoQiyM+wOK4g+wo=",
         "owner": "NixOS",
         "repo": "nixos-hardware",
-        "rev": "ea392e95934155edf72f1caece1d6ba4d05cbcbb",
+        "rev": "274a526859231d19c0de183ffb3b97857461b6c8",
         "type": "github"
       },
       "original": {
@@ -387,11 +387,11 @@
     "nvim-colorscheme": {
       "flake": false,
       "locked": {
-        "lastModified": 1794896888,
-        "narHash": "sha256-GxZgmaK9njaP9/1MKI6rHzW0KvqEKyROHiFtGwPvpCw=",
+        "lastModified": 1796138695,
+        "narHash": "sha256-UktUrm99rFvvuno7tY51+SKpNvdnzjtHSFaAGy50bAA=",
         "owner": "scottmckendry",
         "repo": "cyberdream.nvim",
-        "rev": "eafadf5712e447bb813f8f7eab8012d1391fdba2",
+        "rev": "39dad901aded43828feb6fbc4f76c8260130fc63",
         "type": "github"
       },
       "original": {

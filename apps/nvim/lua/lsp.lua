@@ -21,13 +21,13 @@ end
 -- })
 
 -- TODO replace
--- local clangd_cmd = { 'clangd' }
-local clangd_cmd = { '/nix/store/0bmw5wnwf9zc8wdwyd20mg470ki46dgh-clang-tools-19.1.7/bin/clangd' }
+local clangd_cmd = { 'clangd', '--query-driver=/nix/store/*/bin/g++', '--query-driver=/nix/store/*/bin/gcc' }
+-- local clangd_cmd = { '/nix/store/0bmw5wnwf9zc8wdwyd20mg470ki46dgh-clang-tools-19.1.7/bin/clangd' }
 -- detect custom $CC/$CXX and add that, so clangd doesn't error in a devshell
-if vim.env.CC ~= nil or vim.env.CXX ~= nil then
-    local path = vim.fn.exepath(vim.env.CC or vim.env.CXX)
-    clangd_cmd = { 'clangd', '--query-driver', path }
-end
+-- if vim.env.CC ~= nil or vim.env.CXX ~= nil then
+--     local path = vim.fn.exepath(vim.env.CC or vim.env.CXX)
+--     clangd_cmd = { 'clangd', '--query-driver', path }
+-- end
 
 local function get_python_path(workspace)
     local path = require('lspconfig/util').path -- Use activated virtualenv.
@@ -118,7 +118,7 @@ local settings = {
             }
         }
     },
-    glsl = {},
+    -- glsl = {},
     -- (haskell-language-server)
     hls = {
         cmd = { 'haskell-language-server-wrapper', '--lsp', '-d', '-l', '/home/hexular/hlslog' },
@@ -145,7 +145,7 @@ local settings = {
     powershell_es = {
         bundle_path = deps.powershellEditorServices
     },
-    nginx = {},
+    -- nginx = {},
     terraformls = {},
     nil_ls = {},
     java_language_server = {

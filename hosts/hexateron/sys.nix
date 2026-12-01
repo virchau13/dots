@@ -4,6 +4,8 @@
   imports =
     [
       ./hw.nix
+      inputs.nixos-hardware.nixosModules.tuxedo-infinitybook-pro15-gen10-amd
+      inputs.aerothemeplasma-nix.nixosModules.aerothemeplasma-nix
     ];
 
   boot = {
@@ -24,7 +26,7 @@
     kernel.sysctl."kernel.sysrq" = 1;
   };
 
-  networking.hostName = "hexgoer";
+  networking.hostName = "hexateron";
   networking.networkmanager = {
     enable = true;
     # dhcp = "dhcpcd";
@@ -85,14 +87,30 @@
     });
   '';
 
-  # Enable the X11 windowing system.
-  # services.xserver.enable = true;
+
+  hardware.tuxedo-rs = {
+    enable = true;
+    tailor-gui.enable = true;
+  };
 
   services.desktopManager.plasma6.enable = true;
   services.displayManager = {
     enable = true;
     sddm.enable = true;
+    defaultSession = "aerothemeplasma";
     sddm.wayland.enable = true;
+  };
+  # aero theme plasma stuff
+  boot.plymouth.enable = true;
+  programs.aeroshell = {
+    enable = true;
+    fonts.segoe.enable = true;
+    polkit.enable = true;
+    aerothemeplasma = {
+        enable = true;
+        sddm.enable = true;
+        plymouth.enable = true;
+    };
   };
 
   # Configure keymap in X11
@@ -134,6 +152,17 @@
     # unityhub
     dotnet-sdk
     csharp-ls
+    # make rnote work with drawing tablet support (TODO remove)
+    (let
+      overlay = self: super: {
+        # gtk4 = super.gtk4.overrideAttrs(old: {
+        #   patches = old.patches ++ [ ./gtk-drawing-tablet-patch.diff ];
+        # });
+      };
+    in (pkgs.extend overlay).rnote)
+    janet
+    obsidian
+    (writeTextFile { name = "requireq"; destination = "/rq/asdf"; text = "hi"; })
   ];
 
   # services.tailscale = {
@@ -164,7 +193,17 @@
 
   programs.steam.enable = true;
 
+  programs.xppen.enable = true;
+
   hardware.bluetooth.enable = true;
+
+  programs.nix-ld.enable = true;
+
+  programs.kdeconnect.enable = true;
+
+  services.tailscale = {
+    enable = true;
+  };
 
   virtualisation.docker = {
       enable = true;
@@ -173,6 +212,10 @@
   services.syncthing = {
     enable = true;
     openDefaultPorts = true;
+    user = "hexular";
+    dataDir = "/home/hexular/syncthing";
+    configDir = "/home/hexular/syncthing";
+    databaseDir = "/home/hexular/syncthing/db";
   };
 
   home-manager.extraSpecialArgs = let

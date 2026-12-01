@@ -1,0 +1,13 @@
+diff --git a/gdk/wayland/gdkseat-wayland.c b/gdk/wayland/gdkseat-wayland.c
+index 19e0609771b92d9e3061d532e57ba36fc3b1516a..dfb6ba1d59ff79e2cfbcc7e71d6e9321bff89fb3 100644
+--- a/gdk/wayland/gdkseat-wayland.c
++++ b/gdk/wayland/gdkseat-wayland.c
+@@ -2785,7 +2785,7 @@ gdk_wayland_tablet_flush_frame_events (GdkWaylandTabletData *tablet,
+ 
+   for (l = events; l; l = l->next)
+     {
+-      TabletEvent *tablet_event = events->data;
++      TabletEvent *tablet_event = l->data;
+       GdkEvent *event = NULL;
+ 
+       if (!tablet->current_tool)

@@ -181,7 +181,7 @@
                 rlwrap
                 lua-language-server
 
-                ngn-k
+                # ngn-k
 
                 racket
 

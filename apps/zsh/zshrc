@@ -61,7 +61,7 @@ case "$HOSTNAME" in
         fi # added by Nix installer
         export NIX_PATH=$HOME/.nix-defexpr/channels${NIX_PATH:+:}$NIX_PATH
         ;;
-    hexgoer)
+    hexateron)
         HOST_COLOR="blue"
 esac
 

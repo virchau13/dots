@@ -45,8 +45,10 @@ if not os.getenv('NVIM_DISABLE_TS') then
                 local language = vim.treesitter.language.get_lang(filetype)
                 if language and vim.treesitter.language.add(language) then
                     -- vim.treesitter.start()
-                    vim.bo.indentexpr = "v:lua.require'nvim-treesitter'.indentexpr()"
-
+                    --
+                    -- XXX fix 
+                    -- vim.bo.indentexpr = "v:lua.require'nvim-treesitter'.indentexpr()"
+                    --
                     -- additional_vim_syntax_highlighting = true
                     -- vim.bo[event.buf].syntax = "ON"
                 end

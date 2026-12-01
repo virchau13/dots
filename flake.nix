@@ -63,8 +63,15 @@
             url = github:lvimuser/lsp-inlayhints.nvim;
             flake = false;
         };
-
         nixpkgs-pyqtwebengine.url = "github:NixOS/nixpkgs/25.11";
+        nixos-hardware = {
+            url = "github:NixOS/nixos-hardware";
+            inputs.nixpkgs.follows = "nixpkgs";
+        };
+        aerothemeplasma-nix = {
+          url = "github:nyakase/aerothemeplasma-nix";
+          inputs.nixpkgs.follows = "nixpkgs";
+        };
     };
 
     outputs = inputs@{ self, nixpkgs, darwin, home-manager, sops-nix, flake-utils, ... }: {
@@ -89,13 +96,13 @@
             ];
         };
 
-        nixosConfigurations.hexgoer = nixpkgs.lib.nixosSystem {
+        nixosConfigurations.hexateron = nixpkgs.lib.nixosSystem {
             system = "x86_64-linux";
             specialArgs = { inputs = inputs; };
             modules = [
                 sops-nix.nixosModules.sops
                 home-manager.nixosModules.home-manager
-                ./hosts/hexgoer/sys.nix
+                ./hosts/hexateron/sys.nix
                 ./hosts/common/sys.nix
             ];
         };

@@ -56,7 +56,7 @@ done
 jq -n '{ "directory": $pwd, "file": $file, "arguments": $ARGS.positional }' \
     --arg pwd "$(pwd)" \
     --arg file "$FILE" \
-    --args -- "$0" "$@" \
+    --args -- "$(basename "$0")" "$@" \
     >> "$COMPILE_COMMAND_FILE"
 
 exec -a "$COMPILE_COMMAND_COMPILER_NAME" "$COMPILE_COMMAND_COMPILER_PATH" "$@"

@@ -24,6 +24,7 @@ in {
             vista-fonts
             fira-math
             stix-two
+            (pkgs.callPackage ../../apps/ms-w98-ui {})
             # (input-fonts.overrideAttrs(old: {
             #     pname = "input-fonts-nerd-font";
             #     version = input-fonts.version;

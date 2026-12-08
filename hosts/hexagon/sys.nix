@@ -276,7 +276,6 @@
         terraform-ls
         qemu
         virt-manager
-        framesh
         gamescope # for steam
         gamemode
 
@@ -440,7 +439,8 @@
 
     programs.kdeconnect.enable = true;
 
-    programs.sysdig.enable = true;
+    # https://github.com/NixOS/nixpkgs/issues/575192 solved by https://github.com/NixOS/nixpkgs/pull/580470 when it's merged
+    # programs.sysdig.enable = true;
 
     programs.nbd.enable = true;
 

@@ -237,6 +237,7 @@
                 discord
                 zed-editor
                 ghidra-bin
+                qFlipper
             ];
             nodePackages = with pkgs; [
                 # firebase-tools

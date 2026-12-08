@@ -16,7 +16,7 @@ export XDG_SESSION_TYPE=wayland
 export MOZ_ENABLE_WAYLAND=1
 
 #sway "$@" &>/tmp/sway-seat.log
-exec hyprland "$@" &>/tmp/hyprland-seat.log
+exec start-hyprland "$@" &>/tmp/hyprland-seat.log
 
 # qtile!
 # export XDG_CURRENT_DESKTOP=qtile:wlroots
